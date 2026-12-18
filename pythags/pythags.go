@@ -6,10 +6,10 @@ import (
 )
 
 func GCD(a, b int) int {
-      for b > 0 {
-            a, b = b, a%b
-      }
-      return a
+	for b > 0 {
+		a, b = b, a%b
+	}
+	return a
 }
 
 // Pythagorean triplet generator to max leg value m
