@@ -1,7 +1,6 @@
 package primes
 
 import (
-	"fmt"
 	"iter"
 	"math"
 	"sort"
