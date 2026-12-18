@@ -8,11 +8,13 @@ import (
 
 const MAXPRIME = 4294967293
 
+
+// Helpful functions intSqrt, PowMod, GCD, LCM, etc
+
 func intSqrt(n int) int {
 	return int(math.Sqrt(float64(n)))
 }
 
-// Helpful functions PowMod, GCD, LCM, etc
 func PowMod(base, exp, mod int) int {
         if exp < 0 {
                 base = InvPowMod(base, mod)
