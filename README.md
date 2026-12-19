@@ -1,1 +1,1 @@
-# projecteuler
+# Project Euler Modules
