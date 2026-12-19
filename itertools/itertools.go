@@ -80,6 +80,7 @@ func Permutations[T cmp.Ordered](items []T) iter.Seq[[]T] {
 	}
 }
 
+// 1st array is 0th
 func NthPermutation[T any](items []T, n int) []T {
 	// Initialize factorials and indices
 	// Assumes slice starts from sorted state
