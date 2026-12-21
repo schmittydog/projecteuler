@@ -8,7 +8,6 @@ import (
 
 const MAXPRIME = 4294967293
 
-
 // Helpful functions intSqrt, PowMod, GCD, LCM, etc
 
 func intSqrt(n int) int {
@@ -16,39 +15,42 @@ func intSqrt(n int) int {
 }
 
 func PowMod(base, exp, mod int) int {
-        if exp < 0 {
-                base = InvPowMod(base, mod)
-                exp *= -1
-        }
-        cur := base             // a, a^2, a^4, a^8.....
-        ret := 1                // return value
-        i := 1          // 1, 2, 4, 8.....
-        for i <= exp {
-                if exp&i != 0 {
-                        ret *= cur
-                        ret %= mod
-                }
-                cur *= cur
-                cur %= mod
-                i *= 2
-        }
-        return ret
+	if mod > 3000000000 {
+		panic("Mod too large for function")
+	}
+	if exp < 0 {
+		base = InvPowMod(base, mod)
+		exp *= -1
+	}
+	cur := base // a, a^2, a^4, a^8.....
+	ret := 1    // return value
+	i := 1      // 1, 2, 4, 8.....
+	for i <= exp {
+		if exp&i != 0 {
+			ret *= cur
+			ret %= mod
+		}
+		cur *= cur
+		cur %= mod
+		i *= 2
+	}
+	return ret
 }
 
 func ExtendedEuclidean(a, b int) (int, int, int) {
-        if b == 0 {
-                return a, 1, 0
-        }
-        g, x, y := ExtendedEuclidean(b, a%b)
-        return g, y, x - (a/b) * y
+	if b == 0 {
+		return a, 1, 0
+	}
+	g, x, y := ExtendedEuclidean(b, a%b)
+	return g, y, x - (a/b)*y
 }
 
 func InvPowMod(base, mod int) int {
-        g, x, _ := ExtendedEuclidean(base, mod)
-        if g != 1 {
-                panic("Base has no inverse of mod")
-        }
-        return x%mod
+	g, x, _ := ExtendedEuclidean(base, mod)
+	if g != 1 {
+		panic("Base has no inverse of mod")
+	}
+	return x % mod
 }
 
 func GCD(a, b int) int {
@@ -66,7 +68,7 @@ func GCD(a, b int) int {
 
 func LCM(a, b int) int {
 	gcd := GCD(a, b)
-	return (a * b)/gcd
+	return (a * b) / gcd
 }
 
 // Prime Utility
@@ -174,7 +176,7 @@ func (p *PrimeUtility) CarmichaelFunc(n int) int {
 		n, exp := ft[0], ft[1]
 		lambdas[i] = p.Totient(PowMod(n, exp, math.MaxInt64))
 		if n == 2 && exp > 2 {
-			lambdas[i] = lambdas[i]/2
+			lambdas[i] = lambdas[i] / 2
 		}
 	}
 	cmf := 1
@@ -207,7 +209,7 @@ func (p *PrimeUtility) Reptend(n int) int {
 	}
 	return 0
 }
-	
+
 // Returns the count of primes below n
 func (p *PrimeUtility) PrimesBelowN(n int) int {
 	if n < 2 {
@@ -276,6 +278,10 @@ func (p *PrimeUtility) IsPrime(n int) bool {
 	return p.sieve[(n-1)/2] == 0
 }
 
+func (p *PrimeUtility) MillerRabin(n int) bool {
+	return big.NewInt(int64(n)).ProbablyPrime(20)
+}
+
 // returns a slice of primes <= n
 func (p *PrimeUtility) Primes(n int) []int {
 	if n < 2 {
@@ -290,6 +296,10 @@ func (p *PrimeUtility) Primes(n int) []int {
 		}
 	}
 	return primes
+}
+
+func (p* PrimeUtility) Size() int {
+	return p.size
 }
 
 // Returns a prime iterator to N
