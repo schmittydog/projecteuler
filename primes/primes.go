@@ -20,7 +20,7 @@ func PowMod(base, exp, mod int) int {
 		panic("Mod too large for function")
 	}
 	if exp < 0 {
-		base = InvPowMod(base, mod)
+		base = invPowMod(base, mod)
 		exp *= -1
 	}
 	cur := base // a, a^2, a^4, a^8.....
@@ -38,16 +38,16 @@ func PowMod(base, exp, mod int) int {
 	return ret
 }
 
-func ExtendedEuclidean(a, b int) (int, int, int) {
+func extendedEuclidean(a, b int) (int, int, int) {
 	if b == 0 {
 		return a, 1, 0
 	}
-	g, x, y := ExtendedEuclidean(b, a%b)
+	g, x, y := extendedEuclidean(b, a%b)
 	return g, y, x - (a/b)*y
 }
 
-func InvPowMod(base, mod int) int {
-	g, x, _ := ExtendedEuclidean(base, mod)
+func invPowMod(base, mod int) int {
+	g, x, _ := extendedEuclidean(base, mod)
 	if g != 1 {
 		panic("Base has no inverse of mod")
 	}
