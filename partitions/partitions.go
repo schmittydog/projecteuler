@@ -98,6 +98,43 @@ func PartitionsIterWithMaxInt(n, maxInt int) iter.Seq[[]int] {
       }
 }
 
+// Generates partitions in ascending arrays with a max integer limit maxInt
+// and a maximum length of maxLen
+func PartitionsIterWithMaxIntMaxLen(n, maxInt, maxLen int) iter.Seq[[]int] {
+      return func(yield func([]int) bool) {
+            dfs := []ArraySum{}
+            for i := 1; i <= min(n, maxInt); i++ {
+                  dfs = append(dfs, ArraySum{sum: i, arr: []int{i}})
+            }
+            for len(dfs) > 0 {
+                  // Pop
+                  as := dfs[len(dfs)-1]
+                  dfs = dfs[:len(dfs)-1]
+
+			// Ignore if over length limit **Not the most efficient method
+			// Maybe rewrite this later
+			if len(as) > maxLen {
+				continue
+			}
+
+                  // Add to parts if sum equals n
+                  if as.sum == n {
+                        if !yield(as.arr) {
+                              return
+                        }
+                  }
+
+                  // Add next candidates
+                  end := min(as.arr[len(as.arr)-1], n-as.sum)
+                  end = min(end, maxInt)
+                  for i := 1; i <= end; i++ {
+                        dfs = append(dfs, as.CopyAdd(i))
+                  }
+            }
+            return
+      }
+}
+
 // Generates arrays of ascending integers of sum n
 func PartitionsIter(n int) iter.Seq[[]int] {
 	return func(yield func([]int) bool) {
