@@ -1,10 +1,11 @@
+// Package provides utilities for handling integer partitions
 package partitions
 
 import (
-	"fmt"
 	"iter"
 )
 
+// Returns number of partitions of number
 func NumPartitions(n int) int {
 	partitions := make([]int, n+1)
 	partitions[0], partitions[1] = 1, 1
@@ -25,6 +26,7 @@ func NumPartitions(n int) int {
 	return partitions[n]
 }
 
+// Returns number of partitions using modulus for large n
 func NumPartitionsMod(n, mod int) int {
       partitions := make([]int, n+1)
       partitions[0], partitions[1] = 1, 1
@@ -45,6 +47,7 @@ func NumPartitionsMod(n, mod int) int {
       return partitions[n]
 }
 
+// Returns array of partition counts up to n with modulus
 func PartitionArray(n, mod int) []int {
       partitions := make([]int, n+1)
       partitions[0], partitions[1] = 1, 1
@@ -65,6 +68,7 @@ func PartitionArray(n, mod int) []int {
       return partitions
 }
 
+// Generates partitions in ascending arrays with a max integer limit maxInt
 func PartitionsIterWithMaxInt(n, maxInt int) iter.Seq[[]int] {
       return func(yield func([]int) bool) {
             dfs := []ArraySum{}
@@ -94,7 +98,7 @@ func PartitionsIterWithMaxInt(n, maxInt int) iter.Seq[[]int] {
       }
 }
 
-
+// Generates arrays of ascending integers of sum n
 func PartitionsIter(n int) iter.Seq[[]int] {
 	return func(yield func([]int) bool) {
 		dfs := []ArraySum{}

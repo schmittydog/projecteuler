@@ -1,3 +1,4 @@
+// Generic functions like python itertools
 package itertools
 
 import (
@@ -5,6 +6,7 @@ import (
 	"iter"
 )
 
+// Returns a copied slice
 func copySlice[T any](s []T) []T {
 	newSlice := make([]T, len(s))
 	for i := 0; i < len(s); i++ {
@@ -66,6 +68,9 @@ func nextPermutation[T cmp.Ordered](items []T) bool {
 }
 
 // Lexicographical permutations, starts from current sort position
+// If slice is not sorted, you will not get a full run.  If you don't
+// want to sort slice before operations, use and index slice 0,1,2...len(slice)-1
+// to construct your permutations
 func Permutations[T cmp.Ordered](items []T) iter.Seq[[]T] {
 	elems := copySlice(items)
 	return func(yield func([]T) bool) {
@@ -105,6 +110,7 @@ func NthPermutation[T any](items []T, n int) []T {
 	return nth
 }
 
+// Get all combinations of items in groups of r length
 func Combinations[T any](items []T, r int) iter.Seq[[]T] {
 	return func(yield func([]T) bool) {
 		n := len(items)
@@ -140,6 +146,7 @@ func Combinations[T any](items []T, r int) iter.Seq[[]T] {
 	}
 }
 
+// Returns all sets of items 2^(len(items))
 func PowerSet[T any](items []T) iter.Seq[[]T] {
 	return func(yield func([]T) bool) {
 		l := len(items)

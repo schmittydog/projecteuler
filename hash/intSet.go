@@ -1,3 +1,5 @@
+// Package provides a faster option to inbuild golang map
+// for faster handling of integer set operations 
 package hash
 
 import (

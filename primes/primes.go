@@ -1,3 +1,5 @@
+// primes provides a sieve like data structure to check for primality,
+// to factor, find totients, etc.
 package primes
 
 import (
@@ -11,10 +13,12 @@ const MAXPRIME = 4294967293
 
 // Helpful functions intSqrt, PowMod, GCD, LCM, etc
 
+// Returns integer square root of n
 func intSqrt(n int) int {
 	return int(math.Sqrt(float64(n)))
 }
 
+// Like powmod in python.  63 bit, so limit on mod size
 func PowMod(base, exp, mod int) int {
 	if mod > 3000000000 {
 		panic("Mod too large for function")
@@ -54,6 +58,7 @@ func invPowMod(base, mod int) int {
 	return x % mod
 }
 
+// Returns greatest common denominator of a, b
 func GCD(a, b int) int {
 	if a < 0 {
 		a *= -1
@@ -67,12 +72,14 @@ func GCD(a, b int) int {
 	return a
 }
 
+// Returns least common multiple
 func LCM(a, b int) int {
 	gcd := GCD(a, b)
 	return (a * b) / gcd
 }
 
-// Prime Utility
+// Prime Utility Constructor. n is the maximum
+// bounds to the prime check
 func NewPrimeUtility(n int) *PrimeUtility {
 	pu := new(PrimeUtility)
 	if n > MAXPRIME {
@@ -82,6 +89,10 @@ func NewPrimeUtility(n int) *PrimeUtility {
 	return pu
 }
 
+// General utility for determining primality, factoring, finding
+// divisors, totients, and more.  Uses uint16 in sieve to store
+// lowest prime factor of number.  Value zero indicates prime.
+// This is an Odd Sieve i.e. 0->1, 1->3, 2->5....
 type PrimeUtility struct {
 	size  int
 	sieve []uint16
@@ -170,6 +181,7 @@ func (p *PrimeUtility) Totient(n int) int {
 	return n
 }
 
+// Carmichael function of n
 func (p *PrimeUtility) CarmichaelFunc(n int) int {
 	facTups := p.FactorTups(n)
 	lambdas := make([]int, len(facTups))
@@ -279,6 +291,7 @@ func (p *PrimeUtility) IsPrime(n int) bool {
 	return p.sieve[(n-1)/2] == 0
 }
 
+// Miller Rabin for < 2**64
 func (p *PrimeUtility) MillerRabin(n int) bool {
 	return big.NewInt(int64(n)).ProbablyPrime(20)
 }
@@ -299,6 +312,7 @@ func (p *PrimeUtility) Primes(n int) []int {
 	return primes
 }
 
+// Max value for which the utility was constructed
 func (p* PrimeUtility) Size() int {
 	return p.size
 }

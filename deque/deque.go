@@ -1,3 +1,4 @@
+// Generic double ended queue implemented as ring buffer
 package deque
 
 import (
