@@ -113,7 +113,7 @@ func PartitionsIterWithMaxIntMaxLen(n, maxInt, maxLen int) iter.Seq[[]int] {
 
 			// Ignore if over length limit **Not the most efficient method
 			// Maybe rewrite this later
-			if len(as) > maxLen {
+			if len(as.arr) > maxLen {
 				continue
 			}
 
